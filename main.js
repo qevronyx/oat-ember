@@ -1472,8 +1472,9 @@ function governor(now) {
   gSum += d; gN++;
   if (gN < 45) return;
   const avg = gSum / gN; gSum = 0; gN = 0;
-  if (avg > 24 && quality > .6) {
-    quality = Math.max(.6, quality - .15);
+  // 40 ms: a browser capped at 30 fps (power saving) must not blur the page
+  if (avg > 40 && quality > .7) {
+    quality = Math.max(.7, quality - .15);
     film.resize(); ribs?.resize(); ring?.layout();
   }
 }
